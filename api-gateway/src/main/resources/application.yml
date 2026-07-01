@@ -1,0 +1,46 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: servico-alunos
+          uri: ${ALUNOS_URI:http://localhost:8081}
+          predicates:
+            - Path=/api/alunos/**
+          filters:
+            - RewritePath=/api/alunos(?<segment>/?.*), /alunos$\{segment}
+
+        - id: servico-cursos
+          uri: ${CURSOS_URI:http://localhost:8082}
+          predicates:
+            - Path=/api/cursos/**
+          filters:
+            - RewritePath=/api/cursos(?<segment>/?.*), /cursos$\{segment}
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+
+      httpclient:
+        connect-timeout: 3000
+        response-timeout: 5s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+logging:
+  pattern:
+    console: "%msg%n"
+  level:
+    com.puc.gateway: INFO
+    org.springframework.cloud.gateway: WARN

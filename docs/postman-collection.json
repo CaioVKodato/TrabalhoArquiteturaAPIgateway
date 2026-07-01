@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Plataforma Acadêmica - API Gateway",
+    "description": "Coleção para demonstração do trabalho de Arquitetura de Software",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Via API Gateway",
+      "item": [
+        {
+          "name": "Cadastrar Aluno",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"matricula\": \"2024001\",\n  \"email\": \"maria@email.com\"\n}"
+            },
+            "url": "http://localhost:8080/api/alunos"
+          }
+        },
+        {
+          "name": "Listar Alunos",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/alunos"
+          }
+        },
+        {
+          "name": "Buscar Aluno por ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/alunos/1"
+          }
+        },
+        {
+          "name": "Cadastrar Curso",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Arquitetura de Software\",\n  \"codigo\": \"ARQ001\",\n  \"cargaHoraria\": 60\n}"
+            },
+            "url": "http://localhost:8080/api/cursos"
+          }
+        },
+        {
+          "name": "Listar Cursos",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/cursos"
+          }
+        },
+        {
+          "name": "Buscar Curso por ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/cursos/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Acesso Direto (comparação)",
+      "item": [
+        {
+          "name": "Listar Alunos (direto)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/alunos"
+          }
+        },
+        {
+          "name": "Listar Cursos (direto)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/cursos"
+          }
+        }
+      ]
+    }
+  ]
+}
